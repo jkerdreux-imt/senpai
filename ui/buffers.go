@@ -1118,7 +1118,7 @@ func (bs *BufferList) DrawTimeline(ui *UI, x0, y0, nickColWidth int) {
 	{
 		// TODO: factorize this (same code for drawing timeline)
 
-		var st vaxis.Style
+		st := vaxis.Style{Foreground: bs.ui.config.Colors.Topic}
 		nextStyles := b.topic.styles
 
 		sr := []rune(b.topic.string)
@@ -1133,6 +1133,11 @@ func (bs *BufferList) DrawTimeline(ui *UI, x0, y0, nickColWidth int) {
 			if 0 < len(nextStyles) && nextStyles[0].Start == i {
 				st = nextStyles[0].Style
 				nextStyles = nextStyles[1:]
+				// URL styles only carry hyperlink data: keep the configured topic color
+				// as the base foreground unless the topic sets its own IRC color.
+				if st.Foreground == ColorDefault {
+					st.Foreground = bs.ui.config.Colors.Topic
+				}
 
 				if (bs.ui.mouseLinks || st.Hyperlink == "") && st.HyperlinkParams != "" && st.UnderlineStyle == 0 {
 					st.UnderlineStyle = vaxis.UnderlineDotted

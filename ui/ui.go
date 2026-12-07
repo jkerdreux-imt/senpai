@@ -42,7 +42,14 @@ type ConfigColors struct {
 	Status vaxis.Color
 	Prompt vaxis.Color
 	Unread vaxis.Color
-	Nicks  ColorScheme
+	// Border is the color of the vertical buffer list split and of the horizontal
+	// timeline separators. Zero keeps the historical default: the terminal
+	// foreground for vertical lines, Gray for horizontal ones.
+	Border vaxis.Color
+	// Topic is the default foreground color of the topic line. Zero keeps the
+	// terminal default foreground.
+	Topic vaxis.Color
+	Nicks ColorScheme
 }
 
 type Vaxis struct {
@@ -864,17 +871,29 @@ func (ui *UI) ScrollToBuffer() {
 	}
 }
 
+// borderColor returns the color of the UI separators: the configured border color
+// when set, the historical default otherwise.
+func (ui *UI) borderColor(horizontal bool) vaxis.Color {
+	if ui.config.Colors.Border != ColorDefault {
+		return ui.config.Colors.Border
+	}
+	if horizontal {
+		return ui.config.Colors.Gray
+	}
+	return ColorDefault
+}
+
 func (ui *UI) drawHorizontalLine(vx *Vaxis, x0, y, width int) {
+	st := vaxis.Style{Foreground: ui.borderColor(true)}
 	for x := x0; x < x0+width; x++ {
-		setCell(vx, x, y, '─', vaxis.Style{
-			Foreground: ui.config.Colors.Gray,
-		})
+		setCell(vx, x, y, '─', st)
 	}
 }
 
 func (ui *UI) drawVerticalLine(vx *Vaxis, x, y0, height int) {
+	st := vaxis.Style{Foreground: ui.borderColor(false)}
 	for y := y0; y < y0+height; y++ {
-		setCell(vx, x, y, '│', vaxis.Style{})
+		setCell(vx, x, y, '│', st)
 	}
 }
 

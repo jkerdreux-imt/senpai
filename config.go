@@ -160,6 +160,8 @@ func Defaults() Config {
 			Status: ui.ColorDefault, // Overriden by UI later.
 			Prompt: ui.ColorDefault,
 			Unread: ui.ColorDefault,
+			Border: ui.ColorDefault,
+			Topic:  ui.ColorDefault,
 			Nicks: ui.ColorScheme{
 				Type:   ui.ColorSchemeBase,
 				Others: ui.ColorDefault,
@@ -451,6 +453,10 @@ func unmarshal(filename string, cfg *Config) (err error) {
 					cfg.Colors.Unread = color
 				case "status":
 					cfg.Colors.Status = color
+				case "border":
+					cfg.Colors.Border = color
+				case "topic":
+					cfg.Colors.Topic = color
 				default:
 					return fmt.Errorf("unknown colors directive %q", child.Name)
 				}

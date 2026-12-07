@@ -149,6 +149,10 @@ colors {
 :  foreground color for unread buffer names in buffer lists
 |  status [...]
 :  foreground color for status event lines (e.g. join, part, nick changes) in buffers, see table below
+|  border <color>
+:  color of the UI separators: the vertical line between the buffer list and the timeline, and the horizontal timeline lines (defaults to the terminal foreground for vertical lines and to the computed gray for horizontal ones)
+|  topic <color>
+:  default foreground color of the topic line (defaults to the terminal foreground)
 |  nicks [...]
 :  color scheme for user nicks, see table below
 
